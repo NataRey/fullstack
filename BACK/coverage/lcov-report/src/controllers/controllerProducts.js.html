@@ -261,7 +261,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -270,9 +270,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -331,13 +331,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -350,17 +350,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -369,13 +369,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -435,7 +435,7 @@ const controllerProducts = {
         try {
             uploadSingleImage(sol, res, async(error)=&gt;{
                 if(error){
-                    res.json({
+                    return res.json({
                     result: 'mistake',
                     message: 'An error occurred while upload the image',
                     data: error,
@@ -453,14 +453,14 @@ const controllerProducts = {
 &nbsp;
                 const savedProduct = await newProduct.save();
 &nbsp;
-                    res.json({
+                    return res.json({
                     result: 'fine',
                     message: 'Product created',
                     data: savedProduct,
                     });
             });
         } catch (error) {
-                    res.json({
+                    return res.json({
                     result: 'mistake',
                     message: 'An error occurred creating the product',
                     data: error,
@@ -473,14 +473,14 @@ const controllerProducts = {
             const productFound = await modelProducts.findById(sol.params.id);
 &nbsp;
             <span class="missing-if-branch" title="else path not taken" >E</span>if(productFound._id){
-                res.json({
+                return res.json({
                     result: 'fine',
                     message: 'Product read',
                     data: productFound,
                 });
             }
         } catch (error) {
-            res.json({
+            return res.json({
             result: 'mistake',
             message: 'An error occurred reading the product by Id',
             data: error,
@@ -496,14 +496,14 @@ const controllerProducts = {
             // fin filtro por categoria
 &nbsp;
             const allProductsFound = await modelProducts.find();
-                res.json({
+                return res.json({
                     result: 'fine',
                     message: 'Products read',
                     data: allProductsFound,
                 });
 &nbsp;
         } catch (error) {
-            res.json({
+            return res.json({
             result: 'mistake',
             message: 'An error occurred reading the products',
             data: error,
@@ -524,7 +524,7 @@ updateProduct: async (sol, res) =&gt; {
 <span class="cstat-no" title="statement not covered" >                fs.unlinkSync(sol.file.path);</span>
             }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >            res.json({</span>
+<span class="cstat-no" title="statement not covered" >            return res.json({</span>
                 result: 'mistake',
                 message: 'product not found',
                 data: null,
@@ -563,7 +563,7 @@ updateProduct: async (sol, res) =&gt; {
         });
 &nbsp;
     } catch (error) {
-<span class="cstat-no" title="statement not covered" >        res.json({</span>
+<span class="cstat-no" title="statement not covered" >        return res.json({</span>
             result: 'mistake',
             message: 'An error occurred updating the product',
             data: error.message || error,
@@ -576,7 +576,7 @@ deleteProduct : async (sol, res)=&gt;{
         const productDelete = await modelProducts.findByIdAndDelete(sol.params.id);
 &nbsp;
         <span class="missing-if-branch" title="if path not taken" >I</span>if(!productDelete){
-<span class="cstat-no" title="statement not covered" >            res.json({</span>
+<span class="cstat-no" title="statement not covered" >            return res.json({</span>
             result: 'mistake',
             message: 'Product not found',
             data:null,
@@ -589,14 +589,14 @@ deleteProduct : async (sol, res)=&gt;{
 <span class="cstat-no" title="statement not covered" >                fs.unlinkSync(rutaImagen);</span>
             }
         }
-        res.json({
+        return res.json({
             result: 'fine',
             message: 'Product deleted successfully',
             data:productDelete._id,
         });
 &nbsp;
     } catch (error) {
-        res.json({
+        return res.json({
             result: 'mistake',
             message: 'An error occurred deleting the product',
             data:error,
@@ -613,7 +613,7 @@ export default controllerProducts;</pre></td></tr></table></pre>
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-25T00:21:07.092Z
+                at 2026-11-29T16:53:59.140Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
