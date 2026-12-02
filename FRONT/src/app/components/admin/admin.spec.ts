@@ -45,7 +45,7 @@ const FakeRouterMock = {
 
     fixture = TestBed.createComponent(Admin);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    //await fixture.whenStable();
   });
 
   afterEach(()=> {
@@ -60,4 +60,31 @@ const FakeRouterMock = {
     expect(component.adminImage()).toBe('http://localhost:3000/imagenes/usuarios/default-user.svg');
     expect(FakeServiceMock.getUserById).not.toHaveBeenCalled();
   });
+
+  // prueba dos decodificar el token y traer los datos
+
+  it ('decodificar token udpate data', ()=>{
+    const header = btoa(JSON.stringify({alg:'HS256', typ: 'JWT'}));
+    const payload = btoa(JSON.stringify({ id:'123', username:'profe', imagen: 'imagenes/profe.jpg'}));
+    localStorage.setItem('token',`${header}.${payload}.firma-falsa`);
+
+    FakeServiceMock.getUserById.mockReturnValue(of({
+          result: 'fine',
+          message: 'Usuario encontrado',
+          data: {name: 'profe admin', imagen: 'imagenes/profe-actualizado.jpg'}
+    }));
+    
+    fixture.detectChanges();
+    expect(FakeServiceMock.getUserById).toHaveBeenCalledWith('123');
+    expect(component.adminName()).toBe('profe admin');
+    expect(component.adminImage()).toBe('http://localhost:3000/imagenes/profe-actualizado.jpg');
+
+    const html = fixture.nativeElement as HTMLElement;
+    expect(html.textContent).toContain('profe admin');
+    expect(html.querySelector('app-crud-productos')).not.toBeNull();
+
+    });
+
+
+
 });
